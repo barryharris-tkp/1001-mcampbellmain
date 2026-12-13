@@ -1,0 +1,354 @@
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+
+.valley {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(130px, 10vw, 174px) var(--page-edge) clamp(120px, 9vw, 156px);
+  color: #fffdf5;
+  background: #192f27;
+  font-family: var(--river-sans);
+}
+.valley-landscape, .valley-landscape img, .valley-landscape video, .valley-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  pointer-events: none;
+}
+.valley-landscape { z-index: -3; container-type: size; --creek-focus: 61%; }
+.valley-landscape img { opacity: 0; transition: opacity 650ms ease; }
+.valley-landscape img.current { opacity: 1; }
+.valley-shade {
+  z-index: -2;
+  background:
+    linear-gradient(180deg, #071a19db, #071a19a6 7%, #071a191f 24%, transparent 38%),
+    linear-gradient(90deg, #031814da 0%, #051a17a6 26%, #03191480 46%, transparent 72%),
+    linear-gradient(0deg, #031712de, #071d1938 21%, transparent 40%);
+  transition: opacity .65s;
+}
+.valley-intro {
+  margin-left: 2.3vw;
+  transition: opacity .45s, visibility .45s;
+}
+.valley-eyebrow, .view-label {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+  text-transform: uppercase;
+  letter-spacing: .215em;
+  font-weight: 600;
+  font-size: clamp(.72rem, .855vw, 1rem);
+}
+.valley-eyebrow { color: var(--wheat); }
+.valley-eyebrow span { width: 3.6em; height: 1px; background: currentColor; }
+.valley h1 {
+  margin: .19em 0 .26em -.028em;
+  font: 500 clamp(5.5rem, min(9.4vw, 16svh), 12rem)/.88 var(--river-serif);
+  letter-spacing: -.055em;
+  text-wrap: nowrap;
+}
+.valley h1 em {
+  color: var(--wheat);
+  font-weight: 400;
+  margin-left: -.065em;
+  font-size: .93em;
+}
+.valley-copy {
+  max-width: 28em;
+  font-size: clamp(1.1rem, 1.35vw, 1.55rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: #fffcf5ed;
+  text-shadow: 0 1px 5px #00120f5e;
+}
+.valley-actions {
+  display: flex;
+  gap: 1em;
+  margin-top: clamp(28px, 4.4svh, 54px);
+  font-size: clamp(.98rem, 1.12vw, 1.24rem);
+}
+.valley-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  gap: 1.3em;
+  height: 3.55em;
+  padding-inline: 2em;
+  font-weight: 600;
+  transition: background .25s, color .25s;
+}
+.valley-actions a:first-child { background: var(--wheat); color: #12291e; }
+.valley-actions a:first-child:hover { background: #ffe5ae; }
+.valley-actions a:last-child { border: 1px solid #fffdf4aa; background: #10291f38; }
+.valley-actions a:last-child:hover { background: #fffdf4; color: var(--pine); }
+.valley-tools, .valley-media, .creek-audio, .valley-views, .waveform, .view-number {
+  display: flex;
+  align-items: center;
+}
+.valley-tools {
+  position: absolute;
+  bottom: clamp(30px, 5.4svh, 80px);
+  inset-inline: var(--page-edge);
+  justify-content: space-between;
+  font-size: clamp(.9rem, 1.05vw, 1.125rem);
+  font-weight: 500;
+}
+.valley-tools button, .valley-scroll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  transition: background .25s, color .25s;
+}
+.valley-tools button:hover, .valley-scroll:hover { color: var(--wheat); }
+.valley-media { gap: .2em; }
+.creek-audio { gap: .75em; margin-right: .7em; }
+.creek-audio::after {
+  content: "";
+  height: 1.35em;
+  width: 1px;
+  background: #fff5;
+  margin-left: .6em;
+}
+.waveform { gap: 2px; color: var(--wheat); }
+.waveform i { width: 2px; border-radius: 1em; background: currentColor; }
+.sound-state { opacity: .72; font-size: .9em; }
+[aria-pressed=true] .sound-state { color: var(--wheat); opacity: 1; }
+[aria-pressed=true] .waveform i { animation: ripple .82s ease-in-out infinite alternate; }
+@keyframes ripple { from { transform: scaleY(.35); } to { transform: scaleY(1.24); } }
+.valley-scroll { position: absolute; left: 50%; transform: translateX(-50%); }
+.valley-scroll svg { width: 1.8em; height: 1.8em; }
+.valley-views { gap: .75em; }
+.view-label { margin-right: 1em; }
+.view-number { color: var(--wheat); gap: 1.25em; }
+.view-number::after { content: ""; height: 1px; width: 3.5em; background: #ffffff85; }
+.valley-views button {
+  height: 3.1em;
+  width: 3.1em;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+}
+.valley-views button:hover { background: #fffdf4; color: var(--pine); }
+.valley-views svg { width: 1.35em; stroke-width: 1.55; }
+.valley[data-immersive=true] .valley-intro,
+.valley[data-immersive=true] .valley-scroll,
+body:has(.valley[data-immersive=true]) .over-valley {
+  opacity: 0;
+  visibility: hidden;
+}
+.valley[data-immersive=true] .valley-shade { opacity: 0; }
+.valley::after {
+  content: "";
+  position: absolute;
+  inset: 75% 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, #031613cb);
+  opacity: 0;
+  transition: opacity .5s;
+}
+.valley[data-immersive=true]::after { opacity: 1; }
+@media (max-width: 900px) {
+  .valley-intro { margin-left: 0; }
+  .valley-copy { max-width: 24em; }
+  .valley h1 { font-size: 12vw; }
+  .valley-landscape { --creek-focus: 68%; }
+  .valley-shade {
+    background:
+      linear-gradient(180deg, #041915ba, #0419151c 21%, transparent 50%, #041915b8 100%),
+      linear-gradient(90deg, #041915cc, #04191575 56%, transparent);
+  }
+}
+@media (max-width: 700px) {
+  .valley { padding-block: 124px 110px; }
+  .valley h1 { font-size: min(18.4vw, 104px); line-height: .95; margin-block: .25em .38em; }
+  .valley-eyebrow { font-size: clamp(.59rem, 2.7vw, .76rem); letter-spacing: .17em; }
+  .valley-eyebrow span { width: 2.6em; }
+  .valley-copy { font-size: 1rem; max-width: 22em; }
+  .valley-actions { gap: .7em; font-size: clamp(.8rem, 3.6vw, .96rem); }
+  .valley-actions a { gap: .55em; padding-inline: 1.45em; }
+  .valley-tools { bottom: max(22px, env(safe-area-inset-bottom)); }
+  .valley-tools .valley-scroll, .view-number, .creek-audio span:nth-child(2), .creek-audio::after { display: none; }
+  .valley-media, .creek-audio { gap: 0; margin: 0; }
+  .valley-media { margin-left: -5px; }
+  .creek-audio { flex-direction: column; padding-top: 4px; }
+  .sound-state { font-size: .74rem; }
+  .view-label { font-size: .65rem; letter-spacing: .12em; margin: 0 .35em 0 0; }
+  .valley-views { gap: 7px; }
+  .valley-landscape { --creek-focus: 78%; }
+
+  .valley-shade {
+    background:
+      linear-gradient(180deg, #061c16d6, transparent 20%, #0317126b 32%, #03171270 56%, #03171252 79%, #041713de),
+      linear-gradient(90deg, #041915b3, #04191552 72%, transparent);
+  }
+}
+/* The mobile homepage follows the river as the visitor scrolls.
+   Include touch devices held sideways without hiding desktop navigation. */
+@media (max-width: 700px), (max-width: 1024px) and (pointer: coarse) {
+  .river-home .valley-views { display: none; }
+}
+@media (max-width: 365px) {
+  .valley-actions a { padding-inline: 1.15em; }
+  .valley-media button { min-width: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .valley *, .valley::after { animation: none !important; transition: none !important; }
+}
+
+/* Follow the bend in portrait crops. Both flight directions share the same path. */
+.valley-landscape [data-scene="creek"] { object-position: var(--creek-focus) 45%; }
+.valley-landscape video { opacity: 0; transition: opacity .52s; }
+.valley-landscape video.playing { opacity: 1; }
+
+/* Mirror object-fit: cover for the entire photograph, then position only the
+   filmed strip of water inside it. Crop and mask share a 16:9 coordinate space. */
+.water-frame {
+  position: absolute;
+  width: max(100cqw, 177.777778cqh);
+  aspect-ratio: 16 / 9;
+  top: 45%;
+  left: var(--creek-focus);
+  transform: translate(calc(-1 * var(--creek-focus)), -45%);
+}
+.water-frame video {
+  inset: auto auto 0 0;
+  width: 80%;
+  height: 40%;
+  mask: url("/videos/valley/river-mask.svg") center / 100% 100% no-repeat;
+  transition: opacity 1s;
+}
+.water-frame video.playing { opacity: .86; }
+.valley-landscape .playing:is([data-scene="climb"], [data-scene="descend"]) {
+  animation: follow-stream 3s ease-in-out both;
+}
+.valley-landscape .playing[data-scene="descend"] { animation-direction: reverse; }
+.valley[data-paused=true] video.playing { animation-play-state: paused; }
+@keyframes follow-stream {
+  from { object-position: var(--creek-focus) 45%; }
+  to { object-position: 50% 45%; }
+}
+
+/* Screen the rendered mist into the sunlit band between the ridges. */
+.valley-landscape video[data-scene="mist"] {
+  top: 38%;
+  height: 20%;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(transparent, black 36% 60%, transparent);
+  transition: opacity 1.8s;
+}
+.valley-landscape video[data-scene="mist"].playing { opacity: .17; }
+.valley-landscape[data-view="ridge"] video[data-scene="mist"] { top: 47%; }
+@media (max-aspect-ratio: 1/1) {
+  .valley-landscape[data-view="bend"] video[data-scene="mist"] { top: 36%; }
+}
+@media (max-width: 700px) {
+  .valley[data-immersive=false] .valley-landscape:not([data-view="creek"]) + .valley-shade {
+    background: linear-gradient(#061c16cd, #061c1688 30%, #061c169e 56%, #061c1626 80%, #061c16de);
+  }
+}
+
+/* On the phone homepage the camera stays behind the entire page. The large
+   viewport height keeps the crop steady when the address bar retracts. */
+.phone-river { display: none; }
+@media (max-width: 700px) and (orientation: portrait) {
+  html:not(.christmas) body:has(.river-home) .site-header.solid { transition-property: opacity; }
+  html:not(.christmas) .river-home .valley {
+    isolation: auto;
+    overflow: visible;
+    background: transparent;
+  }
+  .river-home .valley-landscape { display: none; }
+  html:not(.christmas) .river-home::before,
+  html:not(.christmas) .phone-river,
+  html:not(.christmas) .river-home .valley-shade {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
+  }
+  html:not(.christmas) .river-home::before {
+    content: "";
+    z-index: -4;
+    background: #102f27 url("/videos/valley/phone-0.webp") center / cover no-repeat;
+  }
+  html:not(.christmas) .phone-river { display: block; z-index: -3; }
+  .phone-river :is(img, video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* WebKit can suspend seeking on a display:none video between swipes. */
+  .phone-river video[hidden] { display: block; opacity: 0; }
+  html:not(.christmas) .river-home .valley-shade {
+    background: linear-gradient(#051914c9, #071e1959 18%, #071e1975 36%, #061e1882 55%, #061d182b 76%, #031911b5),
+                linear-gradient(90deg, #01161165, transparent 95%);
+  }
+  html:not(.christmas) .river-home .valley-intro { text-shadow: 0 2px 12px #03171365; }
+  html:not(.christmas) .river-home .valley-actions a:last-child { background: #08221c80; }
+  html:not(.christmas) .river-home .valley-media { text-shadow: 0 1px 6px #001810; }
+
+  /* Let the valley remain visible between individual panels, without a
+     second, differently cropped creek or a bright edge below the hero. */
+  html:not(.christmas) .river-home {
+    --foreground: 40 55% 96%;
+    --muted-foreground: 44 30% 92%;
+    --primary: 39 77% 78%;
+    --accent: 38 78% 72%;
+    --border: 42 22% 55%;
+    color: hsl(var(--foreground));
+    font-family: var(--river-sans);
+  }
+  html:not(.christmas) .river-home .backdrop-blur-sm { display: none; }
+  html:not(.christmas) .river-home section:not(.valley) {
+    padding-block: 3.25rem;
+    background: #061d181f;
+  }
+  html:not(.christmas) .river-home #services {
+    background: linear-gradient(transparent, #061d181f 12rem);
+  }
+  html:not(.christmas) .river-home .glass-card-light {
+    background: linear-gradient(135deg, #0f302be0, #031b16c9);
+    border: 1px solid #fff4d850;
+    box-shadow: inset 0 1px #ffffff1a, 0 12px 28px #03191126;
+    backdrop-filter: blur(12px);
+    padding: clamp(1.3rem, 6vw, 2rem);
+  }
+  html:not(.christmas) .river-home section:not(.valley) :is(h2,h3,.font-playfair) {
+    font-family: var(--river-serif);
+    line-height: 1;
+  }
+  html:not(.christmas) .river-home section:not(.valley) h2 { font-size: 2.85rem; }
+  html:not(.christmas) .river-home section:not(.valley) h3 { font-size: 2rem; }
+  html:not(.christmas) .river-home .text-center.mb-16 {
+    margin-bottom: 2rem;
+    text-shadow: 0 2px 14px #031913;
+    text-wrap: balance;
+  }
+  html:not(.christmas) .river-home .text-center.mb-16 p { color: #fffdf8; font-size: 1.08rem; }
+  html:not(.christmas) .river-home .glass-card-light a:hover { color: #102f27; }
+  html:not(.christmas) .river-home #cta-section .glass-dark {
+    background: linear-gradient(transparent, #081e18ed);
+    border: 0;
+    backdrop-filter: none;
+  }
+  /* Panels should already be legible as the finger brings them into view. */
+  html:not(.christmas) .river-home section:not(.valley) :is(.opacity-0, .transition-all, .cta-animate) {
+    opacity: 1;
+    transform: none;
+    transition-property: background-color, color;
+  }
+}

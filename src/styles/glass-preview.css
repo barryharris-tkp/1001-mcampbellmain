@@ -1,0 +1,231 @@
+/* The preview uses one stacking context for the entire walk through the valley. */
+.glass-site {
+  --gutter: var(--page-edge);
+  --line: 1px solid rgb(255 250 230 / 25%);
+  --inset: clamp(28px, 3.5vw, 70px);
+  isolation: isolate;
+  background: #102e27;
+  color: #fffdf5;
+  font: 400 clamp(1.025rem, 1.2vw, 1.34rem)/1.6 var(--river-sans);
+}
+.glass-site .valley {
+  isolation: auto;
+  overflow: visible;
+  background: none;
+  padding-block: clamp(125px, 9.5vw, 170px) clamp(108px, 8vw, 150px);
+}
+.glass-site .valley-landscape,
+.glass-site .valley-shade,
+.glass-site .valley::after { position: fixed; }
+.glass-site .valley .valley-shade {
+  background: linear-gradient(180deg, #051915de, #061b1740 19%, #061b1710 50%, #061b1728 78%, #041a17ec),
+              linear-gradient(90deg, #03191554, transparent 75%);
+}
+/* Keep the creek and its water mask on the same plane. Only the incoming
+   frame dissolves, so the scenery never fades through a dark base color. */
+.glass-site .valley-landscape { overflow: hidden; }
+.valley-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(var(--lift, 0%)) scale(var(--scale, 1));
+  transition: opacity .65s ease-in-out, transform .2s ease-out;
+}
+.valley-frame[data-revealed=true] { opacity: 1; }
+.glass-site .valley-frame img { opacity: 1; }
+.glass-site .valley[data-paused=true] .valley-frame { transition: none; transform: none; }
+.glass-site .valley-frame [data-scene="rapids"] { object-position: 61% 45%; }
+/* Match the brighter aerial shots to the softer light along the creek. */
+.glass-site .valley-frame :is([data-scene="bend"], [data-scene="canopy"], [data-scene="ridge"]) {
+  filter: saturate(.7) contrast(.95);
+}
+.glass-site .site-header.solid {
+  background: #071e19a8;
+  backdrop-filter: blur(20px) saturate(1.2);
+  border-bottom: var(--line);
+}
+.glass-site .valley-tools {
+  position: fixed;
+  z-index: 20;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 10px var(--gutter) clamp(24px, 4.2svh, 54px);
+  background: transparent;
+  border-top: 1px solid transparent;
+  transition: padding .45s, background-color .45s, border-color .45s, backdrop-filter .45s;
+}
+.glass-site:has(.solid) .valley-tools {
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  background-color: #061c17a6;
+  border-color: #fffae740;
+  backdrop-filter: blur(20px);
+}
+.glass-site:has(.solid) .valley-scroll { display: none; }
+.glass-site:has([data-immersive=true]) .glass-stop { visibility: hidden; opacity: 0; }
+
+.glass-site :is(a, button, summary):focus-visible { outline: 2px solid var(--wheat); outline-offset: 4px; }
+.glass-site :is(.pane, .valley-intro) {
+  border: var(--line);
+  border-top-color: #fffae782;
+  border-radius: clamp(22px, 2.1vw, 40px);
+  background: linear-gradient(135deg, #ffffff17, #ffffff02 56%, #a9e0c10c), #061f1bcc;
+  box-shadow: 0 24px 80px #03181526, inset 0 1px 0 #fff2;
+  padding: var(--inset);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .glass-site :is(.pane, .valley-intro) {
+    backdrop-filter: blur(18px) saturate(1.24);
+    background-color: #041f1bb0;
+  }
+  .glass-site .valley-intro {
+    background-color: #041e1996;
+    backdrop-filter: blur(13px) saturate(1.18);
+  }
+}
+.glass-site .valley-intro {
+  margin: 0;
+  width: clamp(556px, 45vw, 890px);
+  max-width: 100%;
+}
+.glass-site .valley h1 { font-size: clamp(5.4rem, min(8.25vw, 14svh), 10.5rem); }
+.glass-site .valley-copy { font-size: clamp(1rem, 1.22vw, 1.46rem); }
+.glass-site .valley-actions { margin-top: clamp(22px, 3.6svh, 46px); }
+.glass-stop {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: auto;
+  width: min(100% - 2 * var(--gutter), 1600px);
+  min-height: 100svh;
+  padding: clamp(120px, 12svh, 165px) 0 110px;
+  transition: opacity .4s, visibility .4s;
+}
+.glass-stop h2, .service-grid h3 {
+  font: 500 clamp(3.5rem, 5.55vw, 6.8rem)/1 var(--river-serif);
+  letter-spacing: -.045em;
+  margin: .35em 0 .45em;
+}
+.glass-stop h2 em, .gold-icon, .glass-stop summary svg, .glass-stop a:not(.gold-link):hover { color: var(--wheat); }
+.service-group > h2 {
+  margin: 0 0 .5em;
+  text-align: center;
+  text-shadow: 0 2px 22px #061912c9;
+}
+/* Fade in a little more shade under the one heading outside the glass. */
+.glass-site .valley-shade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#001a1622, #06241d80 27%, transparent 64%);
+  opacity: 0;
+  transition: opacity .6s;
+}
+.glass-site:has([href="#services"][aria-current]) .valley-shade::before { opacity: 1; }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: clamp(18px, 2vw, 40px);
+  align-items: start;
+}
+.service-grid .pane { padding: clamp(28px, 2.8vw, 54px); }
+.service-grid h3 { margin-block: .65em .4em; font-size: clamp(2.4rem, 3.1vw, 3.8rem); }
+.service-grid .pane > p { min-height: 6.4em; }
+.glass-stop details { margin-top: 1.6em; border-top: var(--line); }
+.glass-stop summary, .glass-stop address a, .glass-stop footer, .resource-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.glass-stop summary {
+  cursor: pointer;
+  font-weight: 550;
+  list-style: none;
+  padding-top: 1.2em;
+}
+.glass-stop summary::-webkit-details-marker { display: none; }
+.glass-stop summary:hover { color: var(--wheat); }
+.glass-stop details[open] summary svg { transform: rotate(45deg); }
+.glass-stop ul { margin-top: .9em; padding-left: 1.2em; list-style: disc; font-size: .91em; }
+.glass-stop li { margin-top: .45em; }
+.glass-stop li::marker { color: var(--wheat); }
+.profile-pane, .resource-pane { width: min(100%, max(650px, 53%)); }
+.profile-pane { margin-left: auto; }
+.profile-pane h2 { font-size: clamp(2.25rem, min(9vw, max(4.4vw, 4rem)), 5.2rem); }
+.profile-facts { display: flex; gap: 12%; margin-top: 1.6em; }
+.profile-facts dt { font-size: .84em; color: var(--wheat); margin-bottom: .25em; }
+.profile-facts dd { font-weight: 550; }
+.glass-stop .gold-link, .resource-list a, .portal-label, .glass-stop footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+}
+.glass-stop .gold-link {
+  margin-top: 2em;
+  font-size: .92em;
+  color: var(--pine);
+  background: var(--wheat);
+  font-weight: 600;
+  border-radius: 50px;
+  padding: .94em 1.6em;
+  gap: 1em;
+}
+.glass-stop .gold-link:hover { background: #ffecbd; }
+.resource-list > div { padding-block: .8em; border-top: var(--line); }
+.resource-list span { margin-right: auto; }
+.resource-list a { font-size: .85em; color: var(--wheat); font-weight: 550; }
+.resource-list a:hover { text-decoration: underline; }
+.resource-pane details { margin-top: 0; }
+.question h3 { margin-block: 1.3em .3em; font-weight: 600; }
+.question p { font-size: .92em; }
+.contact-pane {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: min(100%, 1300px);
+  align-self: center;
+  gap: var(--inset);
+}
+.contact-pane address {
+  font-style: normal;
+  border-left: var(--line);
+  padding-left: var(--inset);
+}
+.contact-pane address a { padding-block: 1em; overflow-wrap: anywhere; }
+.contact-pane address a + a { border-top: var(--line); }
+.contact-pane address a svg { color: var(--wheat); flex-shrink: 0; }
+.glass-stop footer { width: min(100%, 1300px); margin: 2em auto 0; font-size: .84em; text-shadow: 0 1px 6px #051916; }
+@media (max-width: 1010px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .service-grid .pane > p { min-height: 0; }
+  .service-group, .contact-pane, .glass-stop footer { width: min(100%, 650px); margin-inline: auto; }
+  .contact-pane { grid-template-columns: 1fr; }
+  .contact-pane address { border-left: 0; padding-left: 0; }
+  .service-grid h3 { margin-top: 0; }
+  .service-grid .gold-icon { float: right; }
+  .glass-stop { min-height: auto; padding-block: 120px 55px; }
+  .glass-stop:last-child { min-height: 100svh; padding-bottom: 130px; }
+}
+@media (max-width: 700px) {
+  .glass-site { --inset: clamp(18px, 5.2vw, 32px); font-size: 1rem; }
+  .glass-site .valley { padding-block: 112px 94px; }
+  .glass-site .valley h1 { font-size: min(17.5vw, 96px); }
+  .glass-site .valley-eyebrow { font-size: clamp(.55rem, 2.55vw, .72rem); letter-spacing: .14em; }
+  .glass-site .valley-tools { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+  .glass-site .valley-actions { font-size: clamp(.76rem, 3.6vw, .96rem); }
+  .glass-site .valley-actions a { padding-inline: 1.13em; }
+  .glass-site .valley-copy { font-size: .975rem; }
+  .glass-stop h2 { font-size: clamp(2.6rem, 10.8vw, 3.5rem); }
+  .service-grid .pane { padding: var(--inset); }
+  .profile-facts { flex-wrap: wrap; gap: 1em 8%; }
+  .resource-list > div, .contact-pane address a { gap: .5em; font-size: .93rem; }
+  .resource-list a { gap: .1em; min-height: 40px; }
+  .glass-stop footer { flex-direction: column; }
+}
+@media (max-width: 365px) {
+  .glass-site .valley-actions a { padding-inline: .9em; }
+  .glass-site .valley-actions svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-site *, .glass-site .valley-shade::before { transition: none !important; }
+}

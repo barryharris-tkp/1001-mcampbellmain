@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-118 -12 236 24" color="#f4cf8d">
+  <g id="scroll" fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M10 1C28-13 45 15 61 0S40-12 48-3Q51 0 54-3 M24-2C52-12 57 5 78 0"/>
+    <path d="M67 0Q85-2 108 0Q85 2 67 0" fill="currentColor" stroke="none"/>
+    <circle cx="114" r="1.35" fill="currentColor" stroke="none"/>
+  </g>
+  <use href="#scroll" transform="scale(-1 1)"/>
+  <path d="M0-8Q.7-.7 5.5 0 1 .7 0 8-.8 .7-5.5 0-1-.6 0-8" fill="currentColor" transform="scale(1.35)"/>
+</svg>

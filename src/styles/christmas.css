@@ -1,0 +1,524 @@
+@font-face {
+  font-family: "Christmas Script";
+  src: url("/christmas/script.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dedication";
+  src: url("/christmas/italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Hang the invitation from the existing masthead. */
+#christmas-invite:not([hidden]) {
+  position: absolute;
+  z-index: 44;
+  top: calc(clamp(88px, 7.7vw, 126px) + 22px);
+  right: var(--page-edge, 5vw);
+  display: flex;
+  align-items: center;
+  gap: .58em;
+  padding: .58em 1.2em .63em;
+  white-space: nowrap;
+  font: 600 clamp(19px, 1.48vw, 26px)/1.25 var(--river-serif, Georgia);
+  color: #fff7e7;
+  transition: filter .3s;
+  transform-origin: center -22px;
+}
+#christmas-invite, .christmas .valley .valley-actions a:first-child, html.christmas .glass-stop .gold-link,
+.christmas :is(a.bg-accent, button[type=submit]) {
+  position: relative;
+  border: 1px solid #f4d299;
+  border-radius: 6px;
+  background: linear-gradient(175deg, #a12534, #831324 54%, #640e1b);
+  color: #fff4d9;
+  box-shadow: 0 5px 18px #01071766, inset 0 0 0 3px #730c1eb0, inset 0 0 0 4px #edc5808a;
+}
+#christmas-invite::before, #christmas-invite::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  height: 23px;
+  width: 3px;
+  background: linear-gradient(90deg, #82502a, #ffe999, #ab7042);
+  box-shadow: 1px 0 3px #0006;
+}
+#christmas-invite::before { left: 13%; }
+#christmas-invite::after { right: 13%; }
+#christmas-invite svg { color: #ffdf9f; }
+#christmas-invite:hover, .christmas :is(a.bg-accent,button[type=submit],.valley-actions a:first-child,.gold-link):hover {
+  filter: brightness(1.19);
+}
+body:not(:has(.over-valley)) #christmas-invite { top: 104px; }
+@media (min-width: 701px) {
+  body:not(:has(.over-valley)) #christmas-invite:not([hidden]) { font-size: 19px; }
+}
+@media (max-width: 1100px) {
+  #christmas-invite:not([hidden]) { top: 104px; }
+}
+@media (max-width: 700px) {
+  body #christmas-invite:not([hidden]) {
+    top: 97px;
+    font-size: 17px;
+    padding-inline: 1em;
+  }
+  #christmas-invite::before, #christmas-invite::after { height: 16px; }
+  #christmas-invite svg { width: 18px; }
+  html:not(.christmas) .valley:not([data-immersive=true]) { padding-top: 166px; }
+}
+body:has(.over-valley.solid, .valley[data-immersive=true]) #christmas-invite:not([hidden]),
+:is(.christmas,.greeting) #christmas-invite:not([hidden]),
+#winter-controls, #winter-world, #winter-skip, .winter-crown, .winter-flourish { display: none; }
+
+/* Shared scene. Once the lettering dissolves the same street stays behind the site. */
+:is(.christmas,.greeting) {
+  --winter-nav: 72px;
+  --winter-edge: max(3vw, (100vw - 1800px) / 2);
+  --winter-gold: #f4cf8d;
+  --winter-ivory: #fff4dd;
+  --winter-rule: #d8ad696b;
+}
+:is(.christmas,.greeting) #winter-world {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #071529;
+  pointer-events: none;
+}
+#winter-world canvas, #winter-dusk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.winter-street {
+  position: absolute;
+  top: var(--winter-nav);
+  width: 100%;
+  height: max(48vw, 100% - var(--winter-nav));
+  background: url("/christmas/storefront.webp") center / 100% 100% no-repeat;
+  transform-origin: 42% 44%;
+}
+@media (max-aspect-ratio: 6/5) {
+  .winter-street {
+    width: 149%;
+    height: 84vw;
+    mask-image: linear-gradient(black 67%, transparent);
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .winter-street {
+    width: 100%;
+    height: min(100% - var(--winter-nav), 196vw);
+    background-image: url("/christmas/storefront-portrait.webp");
+  }
+}
+.greeting #winter-world { z-index: 60; }
+.greeting .winter-street { transition: top 1s ease, height 1s ease; }
+.greeting .winter-street:not(.settled) { top: 0; height: 100%; }
+#winter-dusk { opacity: 0; background: #020d22ab; backdrop-filter: blur(4px); }
+#winter-message {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  translate: -50% -50%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: min(11.6vw, 21vh);
+  width: 100%;
+  color: var(--winter-gold);
+}
+#winter-message svg { overflow: visible; filter: drop-shadow(0 2px 5px #180f09a0); }
+#winter-message .crown { width: 1.1em; margin-bottom: .35em; }
+#winter-message .ornament { margin-top: .23em; width: 1.8em; }
+#winter-message .salutation {
+  font: 400 1em/1.46 "Christmas Script", cursive;
+  width: 100%;
+  margin: -.25em 0;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 0 .038em #b8e6ffad, 0 0 .15em #89cfff88, 0 3px .2em #051025;
+}
+#winter-message p {
+  width: 100%;
+  font: italic 500 .345em/1.65 Dedication, Georgia, serif;
+  text-shadow: 0 2px 12px #030d20;
+  margin: .43em 0 0;
+  white-space: nowrap;
+  color: #fff3d6;
+}
+@media (max-aspect-ratio: 4/5) {
+  #winter-message { font-size: min(20vw, 14vh); top: 51%; }
+  #winter-message .salutation { line-height: 1; margin: 0; padding-bottom: .04em; }
+  #winter-message span { display: block; line-height: 1.46; margin-top: -.46em; }
+  #winter-message span:first-child { margin-top: -.23em; }
+  #winter-message span:last-child { margin-bottom: -.23em; }
+  #winter-message .crown { margin-bottom: .26em; width: 1.45em; }
+  #winter-message .ornament { margin-top: .36em; width: 2.4em; }
+  #winter-message p { font-size: .32em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .greeting #winter-dusk { opacity: 1; }
+  .greeting .winter-street { transition: none; }
+  .christmas *, .christmas *::after { transition: none !important; animation: none !important; }
+}
+.christmas :is(#winter-message, #winter-magic, #winter-dusk, .valley-landscape, .valley-media, .valley-views, .campbell-brand),
+.christmas #site-content > div > img.fixed, .christmas #site-content > div > picture > img.fixed, .greeting #winter-motion { display: none; }
+
+/* Keep the return and sound controls in reach throughout the greeting and scroll. */
+:is(.greeting,.christmas) #winter-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  z-index: 75;
+  top: 0;
+  height: var(--winter-nav);
+  inset-inline: var(--winter-edge);
+  pointer-events: none;
+}
+#winter-controls > div, #winter-controls button, .greeting #winter-skip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+}
+#winter-controls button, .greeting #winter-skip {
+  pointer-events: auto;
+  min-height: 42px;
+  font: 500 .92rem var(--river-sans, sans-serif);
+  color: var(--winter-ivory);
+}
+#winter-controls > div button {
+  width: 42px;
+  border: 1px solid var(--winter-rule);
+  border-radius: 50%;
+}
+#winter-audio[aria-pressed=true] svg:last-child, #winter-audio[aria-pressed=false] svg:first-child { display: none; }
+#winter-controls [aria-pressed=true], #winter-back svg { color: var(--winter-gold); }
+#winter-motion[aria-pressed=false] { opacity: .65; }
+#winter-motion[aria-pressed=false]::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  width: 1.5px;
+  height: 24px;
+  transform: rotate(45deg);
+}
+.greeting #winter-controls button, .greeting #winter-skip {
+  background: #071426bd;
+  border: 1px solid var(--winter-rule);
+  border-radius: 30px;
+}
+.greeting #winter-back, .greeting #winter-skip { padding-inline: 1rem; }
+.greeting #winter-skip {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  translate: -50%;
+  bottom: max(5vh, env(safe-area-inset-bottom));
+}
+/* Leave room for Astro's development toolbar on small screens. */
+.greeting body:has(astro-dev-toolbar) #winter-skip { bottom: max(62px, 5vh); }
+#winter-controls button:hover, .greeting #winter-skip:hover { color: white; border-color: #ffe2af; }
+:is(#winter-controls button, #winter-skip, #christmas-invite):focus-visible, .christmas :is(a, button, summary):focus-visible {
+  outline: 2px solid #ffe0a6;
+  outline-offset: 3px;
+}
+html.christmas .site-header, html.christmas .glass-site .site-header.solid {
+  background: #071526f7;
+  border-bottom: 1px solid var(--winter-rule);
+  color: var(--winter-ivory);
+}
+html.christmas .site-header .site-bar {
+  height: calc(var(--winter-nav) - 1px);
+  margin: 0 calc(var(--winter-edge) + 128px) 0 calc(var(--winter-edge) + 210px);
+  border: 0;
+}
+.christmas .site-bar nav .meeting-link { border-radius: 4px; border-color: var(--winter-rule); color: var(--winter-gold); }
+.christmas .site-bar nav .meeting-link:hover { background: var(--winter-gold); color: #071526; }
+@media (max-width: 1100px) {
+  :is(.christmas, .greeting) { --winter-nav: 64px; --winter-edge: 4vw; }
+  html.christmas .site-header .site-bar { margin-inline: var(--winter-edge); justify-content: end; }
+  .christmas #winter-controls { right: calc(var(--winter-edge) + 50px); }
+  .christmas .site-bar nav { background: #071526; max-height: calc(100dvh - var(--winter-nav)); }
+}
+@media (max-width: 520px) {
+  #winter-controls > div { gap: .35rem; }
+  #winter-controls button { font-size: clamp(.72rem, 3.45vw, .9rem); gap: .32rem; }
+  #winter-controls > div button { width: 38px; min-height: 38px; }
+  .christmas #winter-controls { right: calc(var(--winter-edge) + 40px); }
+}
+
+/* The shop occupies the left of the landscape and the top of the portrait. */
+html.christmas {
+  --background: 214 60% 10%;
+  --foreground: 42 85% 94%;
+  --card: 168 46% 11%;
+  --card-foreground: var(--foreground);
+  --primary: 39 76% 73%;
+  --primary-foreground: var(--foreground);
+  --secondary: 210 62% 10%;
+  --accent: 39 82% 71%;
+  --accent-foreground: 212 65% 9%;
+  --muted: 210 37% 19%;
+  --muted-foreground: 38 33% 83%;
+  --border: 39 33% 38%;
+  --input: 39 30% 50%;
+  --ring: var(--accent);
+  --destructive: 0 87% 78%;
+  --pine: #071526;
+  --wheat: var(--winter-gold);
+  background: #071526;
+  color-scheme: dark;
+}
+.christmas body, .christmas .glass-site {
+  background: transparent;
+  font-family: var(--river-sans, sans-serif);
+  color: var(--winter-ivory);
+}
+.christmas .valley, .christmas .glass-site .valley {
+  background: transparent;
+  padding: calc(var(--winter-nav) + 32px) 3.2vw 68px 60%;
+  min-height: 100svh;
+}
+html.christmas .valley .valley-shade {
+  position: absolute;
+  background: linear-gradient(90deg, transparent 48%, #030c1e21 56%, #03132ca6 70%, #0310278a),
+              linear-gradient(0deg,#031126db,transparent 20%);
+}
+.christmas .valley-shade::before { display: none; }
+.christmas .valley .valley-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  text-shadow: 0 2px 20px #020b1e;
+}
+.christmas :is(.winter-crown, .winter-flourish) {
+  display: block;
+  color: var(--winter-gold);
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px #020810);
+}
+.christmas .winter-crown { width: clamp(92px,8vw,150px); margin-bottom: 1.1rem; }
+.christmas .winter-flourish { width: clamp(140px,12vw,215px); margin: .95em auto 1.25em; }
+.christmas .valley .valley-eyebrow { font-size: clamp(.64rem,.8vw,1rem); }
+.christmas .valley-eyebrow span { display: none; }
+.christmas .valley .valley-intro h1 {
+  margin: .2em 0 .03em;
+  font: 500 min(7.3vw,12.4svh,10rem)/.92 var(--river-serif);
+  letter-spacing: -.045em;
+  color: var(--winter-ivory);
+}
+.christmas .valley h1 em { font-family: "Christmas Script", cursive; font-style: normal; font-size: .74em; }
+.christmas .valley .valley-copy { max-width: 24em; font-size: clamp(1rem,1.2vw,1.4rem); text-wrap: balance; }
+.christmas .valley .valley-actions { font-size: clamp(.86rem,1.03vw,1.18rem); margin-top: 1.9em; }
+.christmas .valley-actions a { border-radius: 6px; padding-inline: 1.65em; gap: .7em; }
+.christmas .valley-actions a:last-child { border-color: #f6d498a6; background: #07152677; }
+.christmas .valley-actions a:last-child:hover { background: var(--winter-ivory); }
+.christmas .valley .valley-tools {
+  position: absolute;
+  padding: 0;
+  inset: auto 0 34px;
+  color: var(--winter-gold);
+  background: none;
+  border: none;
+  backdrop-filter: none;
+}
+@media (max-aspect-ratio: 6/5), (max-width: 700px) and (orientation: portrait) {
+  .christmas .valley, .christmas .glass-site .valley {
+    padding: max(48svh, 21rem) 5vw 3rem;
+    justify-content: flex-end;
+  }
+  html.christmas .valley .valley-shade {
+    background: linear-gradient(transparent 32%, #041125b3 51%, #051327e8 75%, #07152999);
+  }
+  .christmas .valley .valley-intro h1 { font-size: min(12vw, 8.6svh, 6.2rem); }
+  .christmas .valley h1 br { display: none; }
+  .christmas .valley h1 em { margin-inline: .06em .28em; }
+  .christmas .valley .valley-actions { font-size: clamp(.8rem,3.6vw,1rem); }
+  .christmas .valley .valley-actions a { padding-inline: 1.2em; }
+  .christmas .valley .valley-copy { font-size: 1rem; max-width: 28em; }
+  .christmas .winter-crown { width: 86px; margin-bottom: .65rem; }
+  .christmas .winter-flourish { width: 130px; margin: .75em auto; }
+  .christmas .valley .valley-scroll { display: none; }
+}
+@media (max-width: 520px) {
+  .christmas .valley, .christmas .glass-site .valley {
+    padding: min(53svh, 109vw) 4vw max(4svh, 1.25rem);
+    justify-content: center;
+  }
+  .christmas .valley .valley-intro h1 { font-size: 11.4vw; margin-top: .35em; }
+  .christmas .valley .valley-eyebrow { font-size: .61rem; }
+  .christmas .valley .valley-copy { font-size: .95rem; }
+  .christmas .valley .valley-actions { margin-top: 1.45em; }
+}
+
+@media (max-height: 680px) and (orientation: portrait) {
+  .christmas .valley, .christmas .glass-site .valley { padding-top: 51svh; }
+  .christmas .winter-crown { display: none; }
+  .christmas .valley .valley-copy { font-size: .89rem; }
+  .christmas .valley .valley-actions { margin-top: 1.15em; }
+}
+@media (min-aspect-ratio: 6/5) and (max-height: 600px) {
+  .christmas .valley, .christmas .glass-site .valley {
+    padding: calc(var(--winter-nav) + 22px) 2.3vw 22px 60%;
+  }
+  .christmas :is(.valley .valley-scroll,.winter-crown,.valley .valley-eyebrow) { display: none; }
+  .christmas .valley .valley-intro h1 { font-size: min(7vw,12svh); margin: 0; }
+  .christmas .winter-flourish { margin: .55em auto; width: 120px; }
+  .christmas .valley .valley-copy { font-size: clamp(.76rem,1.6vw,.95rem); }
+  .christmas .valley .valley-actions { font-size: clamp(.69rem,1.54vw,.85rem); margin-top: 1.1em; }
+  .christmas .valley .valley-actions a { padding-inline: 1.05em; }
+  .christmas .valley .valley-actions svg { display: none; }
+}
+/* Gilt-edged, deep green panels carry through to the forms and resources. */
+.christmas main:not(:has(.valley)), .christmas #site-content .bg-gray-100 {
+  background: linear-gradient(#0411279c, #041123e6 32rem);
+}
+.christmas main > section.bg-gradient-to-br {
+  background: linear-gradient(90deg,#06172d52,#06152a91 52%,#06172d52);
+  border-bottom: 1px solid var(--winter-rule);
+  text-shadow: 0 2px 8px #020918;
+}
+.christmas main :is(h1,h2,h3), .christmas footer :is(h3,h4) {
+  font-family: var(--river-serif,Georgia);
+  color: var(--winter-ivory);
+  font-weight: 600;
+  text-wrap: balance;
+  letter-spacing: -.02em;
+}
+.christmas main > section.bg-gradient-to-br h1,
+.christmas main .text-center h2, .christmas .service-group > h2 {
+  font-size: clamp(2.7rem, 4.8vw, 5.5rem);
+  line-height: 1.03;
+}
+.christmas main > section.bg-gradient-to-br h1::after, .christmas #services h2::after,
+.christmas main .text-center > h2.font-playfair::after {
+  content: "";
+  display: block;
+  width: 155px;
+  height: 16px;
+  background: url("/christmas/flourish.svg") center / contain no-repeat;
+  margin: .3em auto;
+}
+.christmas main :is(.glass-card-light, .bg-card, .pane, .rounded-lg.bg-primary) {
+  --tile-pad: clamp(22px, 2.2vw, 42px);
+  border: 1px solid #ba975e;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at top, #1d3b35c9, transparent 78%), #081e1ced;
+  box-shadow: inset 0 0 0 5px #0d2623, inset 0 0 0 6px #c89d574d, 0 15px 45px #02081760;
+  backdrop-filter: none;
+  color: var(--winter-ivory);
+}
+.christmas main :is(.glass-card-light, .bg-card, .pane) h3 {
+  color: var(--winter-gold);
+  font-size: clamp(1.6rem, 2.2vw, 2.8rem);
+  line-height: 1.1;
+}
+.christmas main .pane .question h3 { font: 600 1.1em var(--river-sans); }
+.christmas main .glass-card-light { padding: var(--tile-pad); }
+.christmas main :is(.glass-card-light, .bg-card) :is(.rounded-xl,.rounded-full,.rounded-lg):has(> svg) {
+  background: #871e2f;
+  border: 1px solid var(--winter-rule);
+  border-radius: 50%;
+}
+.christmas main a.border-primary { border: 1px solid #dcb675a1; color: var(--winter-gold); border-radius: 4px; }
+.christmas main a.border-primary:hover, .christmas main a.bg-white { background: var(--winter-gold); color: #14221f; }
+.christmas main .glass-card-light > a { margin-top: auto; }
+.christmas main :is(.glass-dark, .backdrop-blur-sm) {
+  background: linear-gradient(#051325ca, #07172ce0);
+  border-block: 1px solid #d1a7624a;
+  backdrop-filter: none;
+}
+.christmas main section.bg-primary, .christmas footer.bg-primary {
+  background: #061c1de6;
+  border-top: 1px solid var(--winter-rule);
+}
+.christmas footer.bg-primary { background: #040f1e; }
+.christmas footer :is(h3,h4) { font-size: 1.4rem; color: var(--winter-gold); }
+.christmas .bg-card img { background: #fff9eb; padding: 6px; border-radius: 3px; }
+.christmas :is(.bg-gray-100 p, .bg-gray-100 a) { color: var(--winter-gold); }
+.christmas main a[href^="mailto:"] { overflow-wrap: anywhere; }
+.christmas main .bg-card :is(input,textarea) { background: #071714af; }
+.christmas .portal-page .rounded-full.bg-primary { background: #801728; border: 1px solid var(--winter-gold); }
+.christmas .portal-page .flex-1 { min-width: 0; }
+
+/* A single panorama across the three services, also on the detail page. */
+.christmas #services :is(.glass-card-light,.pane) {
+  display: flex;
+  flex-direction: column;
+  padding: var(--tile-pad);
+  overflow: hidden;
+}
+.christmas #services :is(.glass-card-light > div:first-child,.gold-icon) { display: none; }
+.christmas #services :is(.glass-card-light,.pane):nth-child(2),
+.christmas .service-catalog section:nth-child(3) { --desk-position: 50%; }
+.christmas #services :is(.glass-card-light,.pane):nth-child(3),
+.christmas .service-catalog section:nth-child(4) { --desk-position: 100%; }
+.christmas #services :is(.glass-card-light,.pane)::before, .christmas .service-catalog .bg-card::before {
+  content: "";
+  display: block;
+  background: url("/christmas/counting-house.webp") var(--desk-position,0%) 52% / 300% auto;
+  margin: calc(7px - var(--tile-pad)) calc(7px - var(--tile-pad)) 1.3rem;
+  aspect-ratio: 2 / 1;
+  border-bottom: 1px solid var(--winter-rule);
+}
+.christmas #services .pane h3 { margin-top: 0; }
+.christmas .service-catalog .bg-card {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  padding: 7px;
+}
+.christmas .service-catalog .bg-card::before {
+  margin: 0;
+  grid-row: span 2;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--winter-rule);
+}
+.christmas .service-catalog .bg-card .rounded-xl { display: none; }
+.christmas .glass-stop .pane { --line: 1px solid #d1a76255; }
+.christmas .glass-stop footer { padding: 1em; background: #071526dc; }
+.christmas #winter-world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#031022ce 28%, #03102244 72%);
+  opacity: 0;
+  transition: opacity .55s;
+}
+.christmas body:has(.glass-site [href="#services"][aria-current]) #winter-world::after { opacity: 1; }
+.christmas .service-group > h2 { text-shadow: 0 1px 14px #030e1a,0 1px 42px #020917; }
+@media (max-width: 1023px) {
+  .christmas .service-catalog .bg-card { display: block; }
+  .christmas .service-catalog .bg-card::before { aspect-ratio: 2.1; }
+  .christmas #services .grid { grid-template-columns: 1fr; max-width: 600px; margin-inline: auto; }
+}
+@media (max-width: 600px) {
+  .christmas main .bg-card { overflow-wrap: anywhere; }
+  .christmas main .bg-card .justify-between { flex-wrap: wrap; gap: .7em; }
+  .christmas main .bg-card .justify-between a { padding-inline: .6rem; }
+  .christmas main :is(.bg-card,.bg-primary) :is(a,button) { white-space: normal; height: auto; min-height: 44px; }
+  .christmas .portal-page .max-w-3xl > .flex { flex-direction: column; align-items: stretch; gap: .75rem; }
+  .christmas .portal-page h2 { text-align: center; }
+  .christmas .portal-page .bg-card svg.flex-shrink-0 { display: none; }
+  .christmas .portal-page .bg-card a { padding-inline: .75rem; }
+  .christmas .portal-page .bg-border { display: none; }
+  .christmas main > section.bg-gradient-to-br p { font-size: 1.06rem; }
+}

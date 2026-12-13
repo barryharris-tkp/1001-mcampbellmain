@@ -1,4 +1,6 @@
 ---
+import Christmas from '../components/astro/Christmas.astro';
+
 interface Props {
   title: string;
   description?: string;
@@ -147,10 +149,16 @@ const schemas = [
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      // Apply the tab's choice before the first paint on each static page.
+      try {
+        if (sessionStorage.getItem('campbell-christmas')) document.documentElement.classList.add('christmas');
+      } catch {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -179,7 +187,8 @@ const schemas = [
     <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
   </head>
   <body>
-    <slot />
+    <Christmas />
+    <div id="site-content" style="display: contents"><slot /></div>
   </body>
 </html>
 

@@ -3,51 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/react/Header.tsx';
 import Footer from '../components/astro/Footer.astro';
 
+import { taxServices, accountingServices, consultingServices } from '../lib/services';
+
 const currentPath = Astro.url.pathname;
-
-const taxServices = [
-  "Individual Tax Returns",
-  "Partnership Returns",
-  "Corporate Returns (C-Corp)",
-  "S-Corporation Returns",
-  "Limited Liability Companies (LLCs)",
-  "Estate Tax Returns",
-  "Trust Tax Returns",
-  "Exempt Organizations (501c3)",
-  "Multi-State Business Returns",
-  "Multi-State Individual Returns",
-  "Tax Planning & Strategy",
-  "IRS Representation"
-];
-
-const accountingServices = [
-  "Full-Service Bookkeeping",
-  "Payroll Processing & Management",
-  "Account Reconciliations",
-  "Financial Statement Preparation",
-  "Monthly Financial Reports",
-  "Quarterly Financial Analysis",
-  "Year-End Closing Services",
-  "Cash Flow Management",
-  "Budget Preparation",
-  "QuickBooks Setup & Support"
-];
-
-const consultingServices = [
-  "Cost Accounting Systems",
-  "Manufacturers Cost Configuration Models",
-  "Inventory Management & Valuation",
-  "Internal Control Development",
-  "Operations Performance Measures",
-  "Product Costing Configurator",
-  "ABC Costing Implementation",
-  "Standard Cost Systems",
-  "Manufacturing Accounting",
-  "Business Process Improvement",
-  "Financial Systems Implementation",
-  "CFO Services",
-  "Strategic Planning"
-];
 ---
 
 <BaseLayout
@@ -56,7 +14,7 @@ const consultingServices = [
 >
   <div class="min-h-screen flex flex-col">
     <Header currentPath={currentPath} client:load />
-    <main class="flex-1">
+    <main class="flex-1 service-catalog">
       <!-- Hero Section -->
       <section class="py-20 bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
         <div class="container mx-auto px-4 text-center">
