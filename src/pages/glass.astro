@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/react/Header';
+import Hero from '../components/react/Hero';
+import { ArrowUpRight, Calculator, ChartNoAxesCombined, FileText, Plus, ArrowUp, LockKeyhole } from 'lucide-react';
+import { taxServices, accountingServices, consultingServices } from '../lib/services';
+import { resources, faqs } from '../lib/resources';
+import '../styles/glass-preview.css';
+
+const services = [
+  { title: 'Tax services', icon: FileText, items: taxServices, description: 'Get help preparing your individual or business returns and planning for next year’s taxes.' },
+  { title: 'Accounting', icon: Calculator, items: accountingServices, description: 'Keep your books current with reconciliations, payroll, and regular financial statements.' },
+  { title: 'Consulting', icon: ChartNoAxesCombined, items: consultingServices, description: 'Understand production costs, manage inventory, and see where your business can improve.' },
+];
+---
+
+<BaseLayout title="Campbell Tax Services PC | Valley preview" noindex>
+  <div class="glass-site">
+    <Header onePage currentPath="/" client:load />
+    <main>
+      <Hero scrollScenes client:load />
+
+      <section id="services" class="glass-stop" aria-labelledby="services-title">
+        <div class="service-group">
+          <h2 id="services-title">Our services</h2>
+          <div class="service-grid">
+            {services.map(({ title, icon: Icon, items, description }) => (
+              <article class="pane">
+                <Icon className="gold-icon" size={32} strokeWidth={1.3} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <details>
+                  <summary>What’s included <Plus size={20} aria-hidden="true" /></summary>
+                  <ul>{items.map(item => <li>{item}</li>)}</ul>
+                </details>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="glass-stop" aria-labelledby="about-title">
+        <article class="pane profile-pane">
+          <p class="valley-eyebrow"><span></span>About the firm</p>
+          <h2 id="about-title">Mike Campbell, <em>CPA</em></h2>
+          <p>Based in Gallatin, Tennessee, Mike works with individuals and businesses across all 50 states. His experience as a controller and CFO in manufacturing shapes how he helps business owners understand their costs.</p>
+          <dl class="profile-facts">
+            <div><dt>Experience</dt><dd>45+ years</dd></div>
+            <div><dt>CPA licenses</dt><dd>AR #3029 &nbsp;·&nbsp; TN #24882</dd></div>
+          </dl>
+          <details>
+            <summary>Education &amp; credentials <Plus size={20} aria-hidden="true" /></summary>
+            <ul>
+              <li>B.S. in Accounting, Arkansas State University</li>
+              <li>MBA, Union University</li>
+              <li>Certified Management Accountant #7202</li>
+              <li>CGMA designation</li>
+            </ul>
+          </details>
+          <a href="#contact" class="gold-link">Get in Touch <ArrowUpRight size={19} /></a>
+        </article>
+      </section>
+
+      <section id="resources" class="glass-stop" aria-labelledby="resources-title">
+        <div class="pane resource-pane">
+          <p class="valley-eyebrow"><span></span>For clients</p>
+          <h2 id="resources-title">Tax resources</h2>
+          <div class="resource-list">
+            {resources.map(resource => (
+              <div>
+                <span>{resource.title === "Tax Calendar" ? "2026 Tax Calendar" : resource.title}</span>
+                <a href={resource.link} target="_blank" rel="noopener noreferrer" aria-label={resource.title + (resource.link2 ? " PDF" : "")}>
+                  {resource.link2 ? "PDF" : "Visit"} <ArrowUpRight size={16} />
+                </a>
+                {resource.link2 && <a href={resource.link2} target="_blank" rel="noopener noreferrer" aria-label={resource.title + " Word"}>Word <ArrowUpRight size={16} /></a>}
+              </div>
+            ))}
+          </div>
+          <details>
+            <summary>Frequently asked questions <Plus size={20} aria-hidden="true" /></summary>
+            {faqs.map(faq => <div class="question"><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}
+          </details>
+        </div>
+      </section>
+
+      <section id="contact" class="glass-stop" aria-labelledby="contact-title">
+        <div class="pane contact-pane">
+          <div>
+            <p class="valley-eyebrow"><span></span>Contact</p>
+            <h2 id="contact-title">Get in touch</h2>
+            <p>Monday through Saturday<br />9 am to 9 pm Central</p>
+            <a href="https://calendar.app.google/xuwAdBrmyG5rk46x6" class="gold-link" target="_blank" rel="noopener noreferrer">Schedule a Meeting <ArrowUpRight size={18} /></a>
+          </div>
+          <address>
+            <a href="tel:7312677702">Mike Campbell <span>(731) 267-7702</span></a>
+            <a href="tel:7312677703">Cindy Campbell <span>(731) 267-7703</span></a>
+            <a href="mailto:michael@campbelltaxservices.com">michael@campbelltaxservices.com <ArrowUpRight size={18} /></a>
+            <a href="/contact">Send a message <ArrowUpRight size={18} /></a>
+            <a href="/portal"><span class="portal-label"><LockKeyhole size={16} /> Client Portal</span> <ArrowUpRight size={18} /></a>
+          </address>
+        </div>
+        <footer>
+          <span>© {new Date().getFullYear()} Campbell Tax Services PC</span>
+          <a href="#home">Back to top <ArrowUp size={16} /></a>
+        </footer>
+      </section>
+    </main>
+  </div>
+</BaseLayout>

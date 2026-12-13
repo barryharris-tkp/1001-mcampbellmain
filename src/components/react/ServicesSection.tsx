@@ -67,7 +67,7 @@ const ServicesSection = () => {
   ];
 
   return (
-    <section ref={sectionRef} className="py-24 relative">
+    <section id="services" ref={sectionRef} className="py-24 relative scroll-mt-20">
       {/* Semi-transparent overlay for readability */}
       <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background/80 backdrop-blur-sm" />
 

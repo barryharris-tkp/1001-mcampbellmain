@@ -1,71 +1,70 @@
-import { useState, useRef, useEffect } from "react";
-import { VolumeX, Volume2 } from "lucide-react";
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
 
-const FIXED_VOLUME = 0.28;
-
-const AmbientAudio = () => {
-  const [isPlaying, setIsPlaying] = useState(false);
+export default function AmbientAudio({ volume, visible }: { volume: number; visible: boolean }) {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [enabled, setEnabled] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.loop = true;
-      try {
-        audioRef.current.volume = FIXED_VOLUME;
-      } catch {
-        // Some browser contexts can reject volume assignment; playback should still work.
-      }
-    }
-  }, []);
-
-  const toggleAudio = async () => {
     const audio = audioRef.current;
-    if (!audio) return;
-
-    if (isPlaying) {
+    if (!audio || !enabled) return;
+    if (!visible) {
       audio.pause();
-      setIsPlaying(false);
       return;
     }
 
-    try {
+    let cancelled = false;
+    let frame: number;
+    const start = performance.now();
+    const from = audio.paused ? 0 : audio.volume;
+    function fade(now: number) {
+      const progress = Math.min(1, (now - start) / 1500);
       try {
-        audio.volume = FIXED_VOLUME;
+        audio!.volume = from + (volume - from) * progress;
       } catch {
-        // Keep playback available even when the browser controls volume itself.
+        // Some phones only support hardware volume controls.
+        return;
       }
-      audio.load();
-      await audio.play();
-      setIsPlaying(true);
-    } catch {
-      setIsPlaying(false);
+      if (progress < 1) frame = requestAnimationFrame(fade);
     }
-  };
+    fade(start);
+    if (audio.paused) {
+      audio.play().catch(() => {
+        if (cancelled) return;
+        setEnabled(false);
+        setFailed(true);
+      });
+    }
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+  }, [enabled, visible, volume]);
 
   return (
     <>
-      <audio ref={audioRef} src="/audio/ambient-stream.mp3" preload="metadata" />
-
-      <motion.button
+      <audio ref={audioRef} src="/videos/valley/creek.mp3" preload="none" loop />
+      <button
         type="button"
-        onClick={toggleAudio}
-        aria-pressed={isPlaying}
-        aria-label={isPlaying ? "Pause creek sound" : "Play creek sound"}
-        className={cn(
-          "fixed bottom-6 right-6 z-50 flex h-12 w-14 items-center justify-center rounded-full",
-          "border border-border bg-background/85 text-muted-foreground shadow-lg backdrop-blur-md",
-          "transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          isPlaying && "text-primary"
-        )}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+        className="creek-audio"
+        aria-pressed={enabled}
+        aria-label="Creek sound"
+        title={enabled ? "Mute creek sound" : "Play creek sound"}
+        onClick={() => {
+          setFailed(false);
+          if (enabled) audioRef.current?.pause();
+          setEnabled(!enabled);
+        }}
       >
-        {isPlaying ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
-      </motion.button>
+        <span className="waveform" aria-hidden="true">
+          {[6, 13, 21, 10, 16, 8, 4].map((height, i) => (
+            <i key={height} style={{ height, animationDelay: `-${i * 0.23}s` }} />
+          ))}
+        </span>
+        <span>{failed ? "Retry sound" : "Creek sound"}</span>
+        <span className="sound-state">{enabled ? "On" : "Off"}</span>
+      </button>
+      {failed && <span className="sr-only" role="alert">Unable to play creek sound. Try again.</span>}
     </>
   );
-};
-
-export default AmbientAudio;
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1338 376" preserveAspectRatio="none">
+  <defs>
+    <filter id="feather" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <!-- Only the open water moves. Follow the shoals and the edge of the moss. -->
+  <path filter="url(#feather)" fill="white" d="M-36 210
+    L165 198 300 198 397 160 551 145 647 118 698 98 804 91 881 70
+    960 74 1025 90 1110 96 1185 121 1240 120 1170 144
+    1054 159 943 208 886 236 849 276 872 302
+    1009 345 1068 372 1209 370 1260 410 -36 410Z"/>
+</svg>

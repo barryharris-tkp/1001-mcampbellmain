@@ -5,8 +5,6 @@ import Footer from '../components/astro/Footer.astro';
 import Hero from '../components/react/Hero.tsx';
 import ServicesSection from '../components/react/ServicesSection.tsx';
 import CredentialsSection from '../components/react/CredentialsSection.tsx';
-import AmbientAudio from '../components/react/AmbientAudio.tsx';
-import mountainRiver from '../assets/mountain-river.jpg';
 
 const currentPath = Astro.url.pathname;
 ---
@@ -15,34 +13,14 @@ const currentPath = Astro.url.pathname;
   title="Campbell Tax Services PC | CPA Tax & Accounting Services"
   description="Campbell Tax Services PC provides tax preparation, accounting, bookkeeping, and business consulting services backed by more than 45 years of CPA experience."
 >
-  <AmbientAudio client:load />
   <div class="min-h-screen flex flex-col relative">
-    <!-- Fixed nature background with parallax - handled by inline script -->
-    <div class="fixed inset-0 -z-10 overflow-hidden" id="parallax-bg">
-      <img
-        src={mountainRiver.src}
-        alt=""
-        class="w-full h-[120%] object-cover will-change-transform transition-transform duration-100"
-        id="parallax-img"
-        aria-hidden="true"
-      />
-      <!-- Animated mist overlay -->
-      <div class="absolute inset-0 pointer-events-none">
-        <div
-          class="absolute inset-0 bg-gradient-to-r from-white/5 via-transparent to-white/5 animate-mist-drift"
-          style="animation-duration: 30s"
-        ></div>
-        <div
-          class="absolute inset-0 bg-gradient-to-l from-white/3 via-transparent to-white/3 animate-mist-drift"
-          style="animation-duration: 40s; animation-delay: -15s"
-        ></div>
-      </div>
-      <!-- Bottom gradient for content transition -->
-      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent via-60% to-background/95"></div>
-    </div>
+    <picture>
+      <source media="(max-width: 700px) and (orientation: portrait)" srcset="/videos/valley/phone-0.webp" />
+      <img class="fixed inset-0 -z-10 w-full h-full object-cover" src="/videos/valley/creek-hd.webp" alt="" />
+    </picture>
 
     <Header currentPath={currentPath} client:load />
-    <main class="flex-1 relative z-10">
+    <main class="river-home flex-1 relative z-10">
       <Hero client:load />
       <ServicesSection client:visible />
       <CredentialsSection client:visible />
@@ -73,18 +51,6 @@ const currentPath = Astro.url.pathname;
   </div>
 
   <script>
-    // Parallax effect for background image
-    const parallaxImg = document.getElementById('parallax-img') as HTMLImageElement;
-
-    function updateParallax() {
-      const scrollY = window.scrollY;
-      if (parallaxImg) {
-        parallaxImg.style.transform = `translateY(${scrollY * 0.15}px) scale(1.1)`;
-      }
-    }
-
-    window.addEventListener('scroll', updateParallax, { passive: true });
-
     // CTA section animation on scroll
     const ctaSection = document.getElementById('cta-section');
     const ctaAnimates = document.querySelectorAll('.cta-animate');
